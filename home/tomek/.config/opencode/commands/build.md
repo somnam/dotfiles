@@ -1,6 +1,6 @@
 ---
-description: Switch to Build agent
+description: Switch to Build agent and implement the plan
 agent: build
 ---
 
-Build $ARGUMENTS.
+Implement the plan above. $ARGUMENTS

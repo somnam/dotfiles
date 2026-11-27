@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "compaction": { "auto": true, "buffer": "75%" },
+  "compaction": { "auto": true },
   "default_agent": "plan",
   // "agents": {
   //   "plan":       { "model": "provider/top#high" },
@@ -9,8 +9,7 @@
   //   "explore":    { "model": "provider/efficient#high" },
   //   "browser":    { "model": "provider/efficient#high" },
   //   "title":      { "model": "provider/efficient#low" },
-  //   "summary":    { "model": "provider/efficient#high" },
-  //   "compaction": { "model": "provider/balanced#high" }
+  //   "summary":    { "model": "provider/efficient#high" }
   // },
   "permissions": [
     { "action": "read", "resource": "*.env", "effect": "allow" },
@@ -18,8 +17,8 @@
     { "action": "external_directory", "resource": "*", "effect": "ask" },
     { "action": "external_directory", "resource": "/tmp/*", "effect": "allow" },
     { "action": "external_directory", "resource": "/private/tmp/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "/private/var/folders/*/T/*", "effect": "allow" },
     { "action": "external_directory", "resource": "~/workspace/*", "effect": "allow" },
-    { "action": "edit", "resource": "~/workspace/*", "effect": "ask" },
     { "action": "external_directory", "resource": "~/.cache/*", "effect": "deny" },
     { "action": "shell", "resource": "git push *", "effect": "ask" },
     { "action": "shell", "resource": "sudo *", "effect": "deny" },
