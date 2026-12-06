@@ -20,6 +20,7 @@
     { "action": "external_directory", "resource": "/private/var/folders/*/T/*", "effect": "allow" },
     { "action": "external_directory", "resource": "~/workspace/*", "effect": "allow" },
     { "action": "external_directory", "resource": "~/.cache/*", "effect": "deny" },
+    { "action": "external_directory", "resource": "~/.ssh/*", "effect": "deny" },
     { "action": "shell", "resource": "git push *", "effect": "ask" },
     { "action": "shell", "resource": "sudo *", "effect": "deny" },
     { "action": "shell", "resource": "rm *", "effect": "ask" },
