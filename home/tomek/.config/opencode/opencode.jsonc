@@ -19,6 +19,7 @@
     { "action": "external_directory", "resource": "/private/tmp/*", "effect": "allow" },
     { "action": "external_directory", "resource": "/private/var/folders/*/T/*", "effect": "allow" },
     { "action": "external_directory", "resource": "~/workspace/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/worktrees/*", "effect": "allow" },
     { "action": "external_directory", "resource": "~/.cache/*", "effect": "deny" },
     { "action": "external_directory", "resource": "~/.ssh/*", "effect": "deny" },
     { "action": "shell", "resource": "git push *", "effect": "ask" },
@@ -42,8 +43,20 @@
     }
   },
   "tool_output": { "max_lines": 1500, "max_bytes": 38400 },
+  "worktree": { "directory": "~/worktrees" },
+  "formatter": true,
   "watcher": {
-    "ignore": ["node_modules/**", "dist/**", ".git/**"]
+    "ignore": [
+      "node_modules/**",
+      "dist/**",
+      ".git/**",
+      "target/**",
+      ".venv/**",
+      "__pycache__/**",
+      "coverage/**",
+      ".next/**",
+      "build/**"
+    ]
   },
   "plugins": [
   ]
