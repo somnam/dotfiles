@@ -1,6 +1,9 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "animations": true,
+  "attention": {
+    "notifications": true
+  },
   "diffs": {
     "wrap": "word",
     "source": "turn"
@@ -12,6 +15,13 @@
     "sidebar": "auto",
     "scrollbar": true,
     "thinking": "hide"
+  },
+  "tabs": {
+    "mode": "on",
+    "scope": "cwd"
+  },
+  "terminal": {
+    "title": true
   },
   "theme": {
   },
