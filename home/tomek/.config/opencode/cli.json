@@ -12,13 +12,14 @@
   "plugins": [
   ],
   "session": {
-    "sidebar": "auto",
+    "sidebar": "hide",
     "scrollbar": true,
     "thinking": "hide"
   },
   "tabs": {
     "mode": "on",
-    "scope": "cwd"
+    "scope": "cwd",
+    "layout": "vertical"
   },
   "terminal": {
     "title": true

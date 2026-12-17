@@ -5,7 +5,7 @@ description: Use when the same read repeats over several items, or a small answe
 
 ## Find the path first
 
-A guessed path fails as `UnknownTool`. `search` returns paths with full signatures; it is thenable, so it works with or without `await`.
+A guessed path fails as `UnknownTool`. `search` returns paths with full signatures; it is thenable, so it works with or without `await`. The `tools.catalog` / `tools.issues` snippets below are illustrative templates: replace those namespaces with paths `search` actually returned before running anything.
 
 ```js
 return search("issues")
@@ -55,9 +55,10 @@ return details.map(({ id, title, labels }) => ({ id, title, labels }))
 
 ## Batch only under a service limit
 
-`limit` is the service's documented concurrency cap, not a constant.
+`limit` is the service's documented concurrency cap, not a constant. No universal constant exists.
 
 ```js
+const limit = 5
 const out = []
 for (let i = 0; i < ids.length; i += limit) {
   const batch = ids.slice(i, i + limit)
@@ -75,6 +76,7 @@ return out
 - `fetch` is a global, not a tool: not in the catalog, not counted as a tool call.
 - Output past `maxOutputBytes` is truncated to a string. Return small shapes.
 - Nested built-in and MCP tools still enforce their own permissions.
+- Native session/worktree tools mutate session state, not files; shell permission rules do not govern them.
 
 ## Don't
 
