@@ -8,6 +8,9 @@
     "wrap": "word",
     "source": "turn"
   },
+  "experimental": {
+    "session-find": true
+  },
   "mouse": true,
   "plugins": [
   ],
