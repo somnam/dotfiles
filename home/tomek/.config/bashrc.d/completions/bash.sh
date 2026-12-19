@@ -15,6 +15,12 @@ if [[ $- == *i* ]]; then
     # Colorize completion candidates by file type
     bind 'set colored-stats on' 2>/dev/null
 
+    # Colorize the common prefix in completion listings
+    bind 'set colored-completion-prefix on' 2>/dev/null
+
+    # Trim long common prefixes when listing completions
+    bind 'set completion-prefix-display-length 2' 2>/dev/null
+
     # Skip the common suffix when completing in the middle of a word
     bind 'set skip-completed-text on' 2>/dev/null
 
@@ -32,6 +38,11 @@ shopt -s autocd 2>/dev/null
 shopt -s dirspell 2>/dev/null
 # Correct spelling errors in arguments supplied to cd
 shopt -s cdspell 2>/dev/null
+
+# Don't list all commands when completing an empty line
+shopt -s no_empty_cmd_completion 2>/dev/null
+# Warn about running jobs when exiting
+shopt -s checkjobs 2>/dev/null
 
 # enable programmable completion features (you don't need to enable
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
