@@ -1,6 +1,7 @@
 onboarding = false
 
 [ui]
+agent_panel_sort = "spaces"
 pane_gaps = false
 pane_outer_borders = false
 prompt_new_tab_name = false
@@ -20,8 +21,10 @@ last_pane = "prefix+a"
 move_tab_next = "prefix+shift+period"
 move_tab_previous = "prefix+shift+comma"
 new_tab = "prefix+c"
+next_agent = "prefix+down"
 next_tab = ["prefix+n", "ctrl+shift+right"]
 prefix = "ctrl+a"
+previous_agent = "prefix+up"
 previous_tab = ["prefix+p", "ctrl+shift+left"]
 previous_workspace = "ctrl+shift+up"
 next_workspace = "ctrl+shift+down"
@@ -31,8 +34,38 @@ resize_pane_right = "ctrl+shift+alt+right"
 resize_pane_up = "ctrl+shift+alt+up"
 switch_workspace = "prefix+shift+1..9"
 
+[ui.sidebar.agents]
+rows = [
+  ["state_icon",
+   { token = "state_text", dim = true, rules = [
+     { starts_with = "blocked", bold = true, dim = false },
+     { starts_with = "done", dim = false },
+     { equals = "idle", hide = true },
+   ] },
+   "workspace"],
+  ["terminal_title_stripped"],
+]
+
+[ui.sidebar.spaces]
+rows = [
+  ["state_icon",
+   { token = "state_text", dim = true, rules = [
+     { starts_with = "blocked", bold = true, dim = false },
+     { starts_with = "done", dim = false },
+     { equals = "idle", hide = true },
+     { equals = "unknown", hide = true },
+   ] },
+   "workspace"],
+  ["branch", "git_status"],
+]
+
 [ui.sound]
 enabled = false
 
 [ui.toast]
+delay_seconds = 5
 delivery = "herdr"
+
+[theme]
+auto_switch = false
+name = "kanagawa"
