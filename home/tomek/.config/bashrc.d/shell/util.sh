@@ -1,9 +1,12 @@
 remove_path() {
     local dir="${1%/}"
-    PATH=":${PATH}:"
-    PATH="${PATH//:${dir}:/:}"
-    PATH="${PATH#:}"
-    PATH="${PATH%:}"
+    local match=":${dir}:"
+    local path=":${PATH}:"
+    while [[ "$path" == *"$match"* ]]; do
+        path="${path/"$match"/:}"
+    done
+    path="${path#:}"
+    PATH="${path%:}"
 }
 
 prepend_path() {

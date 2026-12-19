@@ -2,41 +2,34 @@ python_venv_hook()
 {
     local retval=$?
 
-    local venv_dir
-    if [[ -d ./.venv ]]; then
-        venv_dir=".venv"
-    elif [[ -d ./venv ]]; then
-        venv_dir="venv"
-    elif [[ -d ./.env ]]; then
-        venv_dir=".env"
-    fi
+    local venv_dir="" candidate
+    for candidate in .venv venv .env; do
+        if [[ -f "$candidate/bin/activate" ]]; then
+            venv_dir="$candidate"
+            break
+        fi
+    done
 
-    if [[ -z "${venv_dir}" ]]; then
-        if [[ -n "$VIRTUAL_ENV" ]] && type deactivate &>/dev/null; then
+    if [[ -n "${VIRTUAL_ENV:-}" ]]; then
+        if [[ -n "$venv_dir" && "${VIRTUAL_ENV}" -ef "$venv_dir" ]]; then
+            return "$retval"
+        fi
+        if type deactivate &>/dev/null; then
             deactivate
         fi
-        return $retval
-    fi
-
-    if [[ "$VIRTUAL_ENV" == "$(pwd)/$venv_dir" ]]; then
-        return $retval
-    fi
-
-    if [[ -n "$VIRTUAL_ENV" ]] && type deactivate &>/dev/null; then
-        deactivate
     fi
 
     unset -v VIRTUAL_ENV_PROMPT
 
-    if [[ -f "$venv_dir/bin/activate" ]]; then
+    if [[ -n "$venv_dir" ]]; then
         source "$venv_dir/bin/activate"
+        if [[ -n "${VIRTUAL_ENV:-}" && -z "${VIRTUAL_ENV_PROMPT:-}" ]]; then
+            VIRTUAL_ENV_PROMPT="$(basename "$venv_dir")"
+            export VIRTUAL_ENV_PROMPT
+        fi
     fi
 
-    if [[ -z "$VIRTUAL_ENV_PROMPT" ]]; then
-        VIRTUAL_ENV_PROMPT="$(basename "$venv_dir")"
-    fi
-
-    return $retval
+    return "$retval"
 }
 
 if [[ ! "${PROMPT_COMMAND-}" =~ python_venv_hook ]]; then

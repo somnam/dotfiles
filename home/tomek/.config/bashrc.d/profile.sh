@@ -1,4 +1,4 @@
-BASH_THEME="default"
+BASH_THEME="${BASH_THEME:-default}"
 
 plugins=(
 )

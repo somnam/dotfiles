@@ -1,6 +1,7 @@
 
 # command history configuration
-mkdir -p "${XDG_STATE_HOME:=$HOME/.local/state}/bash"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+mkdir -p "${XDG_STATE_HOME}/bash"
 HISTFILE="$XDG_STATE_HOME/bash/bash_history"
 
 # append to the history file, don't overwrite it
@@ -23,7 +24,7 @@ shopt -s lithist
 shopt -s checkwinsize
 
 # record each line as it gets issued
-PROMPT_COMMAND="history -a;${PROMPT_COMMAND}"
+PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
 HISTSIZE=25000

@@ -1,4 +1,4 @@
-if [[ -d "$HOME/.fzf" ]]; then
+if [[ -d "$HOME/.fzf/bin" ]]; then
     prepend_path "$HOME/.fzf/bin"
 fi
 

@@ -9,7 +9,7 @@ set_prompt_theme()
 
     local prompt="$"
     if [[ "${_exit}" -ne "0" ]]; then
-        prompt="${lred}\$${blank}"
+        prompt="${lred}[${_exit}]\$${blank}"
     fi
 
     local venv="${VIRTUAL_ENV_PROMPT:+${VIRTUAL_ENV_PROMPT} }"
@@ -24,7 +24,8 @@ set_prompt_theme()
     fi
 }
 
-if [[ ! "${PROMPT_COMMAND}" =~ set_prompt_theme ]]; then
-    PROMPT_DIRTRIM=4
+PROMPT_DIRTRIM=4
+PS2='\[\e[0;90m\]>\[\e[0m\] '
+if [[ ! "${PROMPT_COMMAND-}" =~ set_prompt_theme ]]; then
     PROMPT_COMMAND="set_prompt_theme${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 fi

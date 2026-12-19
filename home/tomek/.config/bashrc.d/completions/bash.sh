@@ -10,7 +10,16 @@ if [[ $- == *i* ]]; then
     bind "set mark-symlinked-directories on" 2>/dev/null
 
     # Print all possible completions after the first Tab press
-    bind 'set show-all-if-ambiguous on'
+    bind 'set show-all-if-ambiguous on' 2>/dev/null
+
+    # Colorize completion candidates by file type
+    bind 'set colored-stats on' 2>/dev/null
+
+    # Skip the common suffix when completing in the middle of a word
+    bind 'set skip-completed-text on' 2>/dev/null
+
+    # Silence the terminal bell
+    bind 'set bell-style none' 2>/dev/null
 fi
 
 # If set, the pattern "**" used in a pathname expansion context will

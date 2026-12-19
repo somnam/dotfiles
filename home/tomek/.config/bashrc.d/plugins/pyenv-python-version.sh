@@ -9,7 +9,7 @@ pyenv_python_version_hook()
 
     unset -v VIRTUAL_ENV PYENV_VIRTUAL_ENV VIRTUAL_ENV_PROMPT
 
-    local pyenv_version_file="${PYENV_ROOT}/libexec/pyenv-version-file"
+    local pyenv_version_file="${PYENV_ROOT-}/libexec/pyenv-version-file"
     if [[ ! -f "${pyenv_version_file}" ]]; then
         return $retval
     fi
@@ -24,8 +24,8 @@ pyenv_python_version_hook()
         return $retval
     fi
 
-    local venv_path="${PYENV_ROOT}/versions/${venv}"
-    if [[ -n "${venv_path}" ]]; then
+    local venv_path="${PYENV_ROOT-}/versions/${venv}"
+    if [[ -d "${venv_path}" ]]; then
         export VIRTUAL_ENV="${venv_path}"
         export PYENV_VIRTUAL_ENV="${VIRTUAL_ENV}"
         export VIRTUAL_ENV_PROMPT="${venv}"
