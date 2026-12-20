@@ -11,22 +11,26 @@
   "experimental": {
     "session-find": true
   },
+  "keybinds": {
+    "which-key.toggle": "<leader>k"
+  },
   "mouse": true,
   "plugins": [
   ],
   "session": {
     "sidebar": "hide",
     "scrollbar": true,
-    "thinking": "hide"
+    "thinking": "hide",
+    "new_location": "inherit"
   },
   "tabs": {
     "mode": "on",
-    "scope": "cwd",
+    "scope": "global",
     "layout": "vertical"
   },
   "terminal": {
     "title": true
   },
   "theme": {
-  },
+  }
 }
